@@ -1,8 +1,48 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --background: #0a0a0a;
+  --foreground: #ededed;
+
+  /* 画布令牌 —— 对齐 KEE 暗色；OntologySchemaGraph / graphVisuals 读取 */
+  --u-ground: #0a0a0a;
+  --u-ground-rgb: 10, 10, 10;
+  --u-text: #ededed;
+  --u-text-2: #a8a8a8;
+  --u-line: rgba(255, 255, 255, 0.08);
+  --u-line-strong: rgba(255, 255, 255, 0.14);
+  --u-shadow: rgba(0, 0, 0, 0.6);
+  --u-pill-bg: rgba(12, 12, 12, 0.9);
+  --u-pill-bg-hover: rgba(42, 42, 42, 0.96);
+  --u-pill-invert: #ededed;
+  --u-halo: rgba(10, 10, 10, 0.92);
+  --u-pop-surface: rgba(16, 16, 16, 0.98);
+  --u-node-shell: #121212;
+  --u-node-core: #767676;
+  --u-node-border: #909090;
+  --u-node-muted: #151515;
+  --u-ink-rgb: 255, 255, 255;
+  --u-edge: rgba(163, 163, 163, 0.2);
+  --u-edge-inferred: rgba(163, 163, 163, 0.1);
+  --u-edge-dim: #141414;
+  --u-edge-focus: rgba(255, 255, 255, 0.55);
+  --u-edge-derived: rgba(231, 197, 124, 0.42);
+  --u-edge-derived-dim: rgba(231, 197, 124, 0.14);
+  --u-edge-derived-focus: rgba(255, 214, 140, 0.95);
+  --u-edge-subclass: rgba(235, 235, 235, 0.55);
+  --u-edge-subclass-focus: rgba(255, 255, 255, 0.95);
+  --u-edge-relation: rgba(128, 128, 128, 0.3);
+  --u-edge-relation-focus: rgba(255, 255, 255, 0.6);
+  --u-edge-schema-dim: rgba(48, 48, 48, 0.4);
+  --u-scrub-past: rgba(255, 255, 255, 0.32);
+  --u-scrub-play: rgba(255, 255, 255, 0.62);
+  --u-scrub-future: rgba(255, 255, 255, 0.04);
+  --u-contest-rgb: 255, 106, 61;
+  --u-danger-rgb: 255, 157, 175;
+  --u-violet-rgb: 196, 165, 255;
+  --u-danger: #ff9daf;
+  --u-violet: #c4a5ff;
 }
 
 @theme inline {
@@ -12,15 +52,8 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), "Geist", "Inter", "Noto Sans SC", sans-serif;
 }
