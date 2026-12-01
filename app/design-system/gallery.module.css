@@ -1,0 +1,17 @@
+.page { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.stack { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.tokens { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.token { display: flex; flex-direction: column; gap: 8px; border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; }
+.swatch { height: 40px; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.sample { display: flex; flex-direction: column; gap: 8px; }
+.sampleTitle { margin: 0; font-size: 24px; line-height: 32px; }
+.sampleLabel { margin: 0; font-size: 14px; line-height: 20px; }
+/* 仅供确认字重的局部试样；高于现有全局 important，不影响实际组件或其它页面。 */
+.candidate .sampleTitle { font-weight: 600 !important; }
+.candidate .sampleLabel { font-weight: 500 !important; }
+.scrollContent { flex: 1; min-height: 0; overflow-y: auto; padding: 0 16px; }
+.note { font-size: 12px; line-height: 20px; color: var(--muted-foreground); overflow-wrap: anywhere; }
+.listSample { max-width: 480px; }
+@media (max-width: 900px) { .grid { grid-template-columns: minmax(0, 1fr); } }

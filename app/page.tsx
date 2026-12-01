@@ -2,6 +2,13 @@ import Link from "next/link";
 
 const components = [
   {
+    name: "UI Foundation",
+    href: "/design-system",
+    blurb:
+      "控制台公共组件规范页：Button / TableShell / FilterBar / Status / DetailDrawer / Chart / Flow 等。可拷到其它项目复用。",
+    path: "components/ui · components/flow",
+  },
+  {
     name: "KnowledgeGraph",
     href: "/knowledge-graph",
     blurb:
@@ -20,6 +27,13 @@ const components = [
     blurb:
       "本体草案视图：实体看板 / 本体图谱 / 字段映射 / 规则同级切换（复用 KnowledgeGraph）。",
     path: "components/ontology-draft-view",
+  },
+  {
+    name: "OntologyFieldMapping",
+    href: "/ontology-field-mapping",
+    blurb:
+      "字段映射对照表：原始字段 → 业务名称 → 所属概念 → 语义定义；适合批量审核（替代大卡片）。",
+    path: "components/ontology-field-mapping",
   },
 ];
 

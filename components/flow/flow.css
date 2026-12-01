@@ -1,0 +1,651 @@
+/*
+ * 共享流程图样式（components/flow）。
+ *
+ * 只服务 .flow-* 容器与 React Flow 的官方类名；颜色全部走 globals.css 的语义令牌，
+ * 浅色/深色自动跟随，不写死色号、不加渐变和阴影。
+ */
+
+.flow-canvas {
+  container-type: inline-size;
+
+  /* React Flow → 设计令牌映射（一份真实来源，替代各页面的 !important 覆盖） */
+  --xy-background-color: transparent;
+  --xy-background-pattern-dots-color-default: var(--border);
+
+  --xy-edge-stroke-default: var(--border);
+  --xy-edge-stroke-selected-default: var(--primary);
+  --xy-edge-stroke-width-default: 1.5;
+  --xy-edge-label-background-color-default: var(--card);
+  --xy-edge-label-color-default: var(--muted-foreground);
+
+  --xy-handle-background-color-default: var(--primary);
+  --xy-handle-border-color-default: var(--card);
+
+  --xy-node-background-color-default: var(--card);
+  --xy-node-color-default: var(--card-foreground);
+  --xy-node-border-default: 1px solid var(--border);
+  --xy-node-border-radius-default: var(--radius-md);
+  --xy-node-boxshadow-hover-default: none;
+  --xy-node-boxshadow-selected-default: none;
+
+  --xy-selection-background-color-default: color-mix(in srgb, var(--primary) 8%, transparent);
+  --xy-selection-border-default: 1px dashed var(--primary);
+
+  --xy-controls-button-background-color-default: var(--card);
+  --xy-controls-button-background-color-hover-default: var(--muted);
+  --xy-controls-button-color-default: var(--muted-foreground);
+  --xy-controls-button-color-hover-default: var(--foreground);
+  --xy-controls-button-border-color-default: var(--border);
+  --xy-controls-box-shadow-default: none;
+
+  --xy-minimap-background-color-default: var(--card);
+  --xy-minimap-mask-background-color-default: color-mix(in srgb, var(--background) 65%, transparent);
+  --xy-minimap-node-background-color-default: var(--muted);
+  --xy-minimap-node-stroke-color-default: var(--border);
+
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--background);
+}
+
+.flow-canvas--skeleton {
+  background: color-mix(in srgb, var(--muted) 40%, transparent);
+}
+
+/* ---------- 官方控件 ---------- */
+
+.flow-canvas .react-flow__controls {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+
+.flow-canvas .react-flow__controls-button {
+  width: 26px;
+  height: 26px;
+  border-bottom-color: var(--border);
+  background: var(--card);
+  color: var(--muted-foreground);
+}
+
+.flow-canvas .react-flow__controls-button:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.flow-canvas .react-flow__controls-button svg {
+  max-width: 12px;
+  max-height: 12px;
+}
+
+.flow-canvas .react-flow__minimap {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+
+
+.flow-canvas .react-flow__attribution {
+  display: none;
+}
+
+.flow-canvas .react-flow__node:focus-visible {
+  outline: none;
+}
+
+/* 画布提示：读屏可见，视觉上不占位 */
+.flow-canvas__hint {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- 覆盖层：工具条 / 图例 / 空态 ---------- */
+
+.flow-toolbar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.flow-legend {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.flow-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.flow-legend__swatch {
+  width: 14px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--muted-foreground);
+}
+
+.flow-legend__swatch[data-tone="accent"] {
+  background: var(--primary);
+}
+
+.flow-legend__swatch[data-tone="ok"] {
+  background: var(--status-success);
+}
+
+.flow-legend__swatch[data-tone="warn"] {
+  background: var(--status-warning);
+}
+
+.flow-legend__swatch[data-tone="danger"] {
+  background: var(--status-error);
+}
+
+.flow-legend__swatch[data-tone="muted"] {
+  background: var(--border);
+}
+
+.flow-empty {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 24px;
+  text-align: center;
+  color: var(--muted-foreground);
+  font-size: 13px;
+  pointer-events: none;
+}
+
+/* ---------- 节点卡片 ---------- */
+
+.flow-node {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px 11px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--card);
+  color: var(--card-foreground);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.35;
+  cursor: default;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.flow-node:hover {
+  border-color: color-mix(in srgb, var(--foreground) 16%, var(--border));
+}
+
+.flow-node:focus-visible {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+.flow-node[data-selected] {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 18%, transparent);
+}
+
+/* 状态只落在图标底色和状态点上，卡片描边保持中性，避免整排节点发紫/发红 */
+.flow-node[data-tone="warn"] {
+  border-color: color-mix(in srgb, var(--status-warning) 18%, var(--border));
+}
+
+.flow-node[data-tone="danger"] {
+  border-color: color-mix(in srgb, var(--status-error) 22%, var(--border));
+}
+
+.flow-node[data-tone="accent"] .flow-node__icon {
+  color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+}
+
+.flow-node[data-tone="ok"] .flow-node__icon {
+  color: var(--status-success);
+  background: color-mix(in srgb, var(--status-success) 12%, transparent);
+}
+
+.flow-node[data-tone="warn"] .flow-node__icon {
+  color: var(--status-warning);
+  background: color-mix(in srgb, var(--status-warning) 14%, transparent);
+}
+
+.flow-node[data-tone="danger"] .flow-node__icon {
+  color: var(--status-error);
+  background: color-mix(in srgb, var(--status-error) 14%, transparent);
+}
+
+.flow-node[data-tone="muted"] {
+  color: var(--muted-foreground);
+  border-style: dashed;
+}
+
+.flow-node__header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.flow-node__icon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: calc(var(--radius) - 5px);
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+.flow-node__title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.flow-node__trailing {
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+
+.flow-node__meta {
+  margin: 0;
+  padding-left: 27px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted-foreground);
+  font-size: 11.5px;
+  line-height: 1.45;
+}
+
+.flow-node__metric {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  margin-top: 1px;
+  padding-left: 27px;
+}
+
+.flow-node__metric b {
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.flow-node__metric span {
+  color: var(--muted-foreground);
+  font-size: 10.5px;
+}
+
+.flow-node__metric em {
+  margin-left: 4px;
+  color: var(--muted-foreground);
+  font-size: 10.5px;
+  font-style: normal;
+}
+
+.flow-node__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 1px;
+  padding-left: 27px;
+  color: var(--muted-foreground);
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.flow-node__status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted-foreground);
+}
+
+.flow-node__status[data-tone="accent"] i {
+  background: var(--primary);
+}
+
+.flow-node__status[data-tone="ok"] i {
+  background: var(--status-success);
+}
+
+.flow-node__status[data-tone="warn"] i {
+  background: var(--status-warning);
+}
+
+.flow-node__status[data-tone="danger"] i {
+  background: var(--status-error);
+}
+
+/* 连接点默认不可见：只有开启连线时才显现 */
+.flow-handle {
+  width: 6px;
+  height: 6px;
+  border: 0;
+  background: transparent;
+  opacity: 0;
+}
+
+.react-flow__node:hover .flow-handle.is-connectable,
+.flow-handle.is-connectable {
+  opacity: 1;
+  background: var(--primary);
+  border: 1px solid var(--card);
+}
+
+/* ---------- 可展开表节点（血缘） ---------- */
+
+.flow-asset-node__path {
+  margin: 0;
+  padding-left: 27px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted-foreground);
+  font-size: 10.5px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  line-height: 1.4;
+}
+
+.flow-asset-node__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 1px 4px;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) - 4px);
+  background: var(--muted);
+  color: var(--muted-foreground);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.flow-asset-node__toggle:hover {
+  color: var(--foreground);
+  border-color: color-mix(in srgb, var(--foreground) 16%, var(--border));
+}
+
+.flow-asset-node__toggle:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+.flow-asset-node__columns {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid color-mix(in srgb, var(--border) 80%, transparent);
+}
+
+.flow-asset-node__columns li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 55%, transparent);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.flow-asset-node__columns li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.flow-asset-node__col-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-weight: 500;
+}
+
+.flow-asset-node__col-type {
+  flex: 0 0 auto;
+  color: var(--muted-foreground);
+  font-size: 10px;
+  font-family: var(--font-mono, ui-monospace, monospace);
+}
+
+.flow-asset-node__col-more {
+  color: var(--muted-foreground);
+  font-size: 10.5px;
+  justify-content: flex-start !important;
+}
+
+/* ---------- 节点详情抽屉 ---------- */
+
+.flow-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 100%;
+  border-left: 1px solid var(--border);
+  background: var(--card);
+  color: var(--card-foreground);
+}
+
+.flow-drawer__header {
+  flex: 0 0 auto;
+  gap: 4px;
+  padding: 14px 16px 12px;
+  padding-right: 44px;
+  border-bottom: 1px solid var(--border);
+}
+
+.flow-drawer__body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px;
+}
+
+.flow-drawer__footer {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--card);
+}
+
+.flow-drawer__section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+}
+
+.flow-drawer__section:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.flow-drawer__section-title {
+  margin: 0;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.flow-drawer__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+}
+
+.flow-drawer__datum {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.flow-drawer__datum dt {
+  color: var(--muted-foreground);
+  font-size: 11px;
+}
+
+.flow-drawer__datum dd {
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ---------- 底部居中工具条（缩放 / 自适应 / 缩略图） ---------- */
+
+.flow-tools {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  transform: translateX(-50%);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--card) 92%, transparent);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  backdrop-filter: blur(6px);
+}
+
+.flow-tools__btn {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted-foreground);
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+
+.flow-tools__btn:hover {
+  background: var(--muted);
+  color: var(--foreground);
+}
+
+.flow-tools__btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 30%, transparent);
+}
+
+.flow-tools__btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.flow-tools__btn.is-active {
+  background: color-mix(in srgb, var(--primary) 12%, transparent);
+  color: var(--primary);
+}
+
+.flow-tools__sep {
+  width: 1px;
+  height: 16px;
+  margin: 0 2px;
+  background: var(--border);
+}
+
+/* 窄画布：工具条和图例自动收小，图例挪到左上角避让 */
+@container (max-width: 640px) {
+  .flow-tools {
+    bottom: 8px;
+    padding: 2px;
+  }
+
+  .flow-tools__btn {
+    width: 24px;
+    height: 24px;
+  }
+
+  .flow-tools__btn svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .flow-legend {
+    top: 8px;
+    bottom: auto;
+    left: 8px;
+    padding: 3px 8px;
+    font-size: 10px;
+    gap: 8px;
+  }
+
+  .flow-canvas .react-flow__minimap {
+    width: 148px !important;
+    height: 111px !important;
+  }
+}

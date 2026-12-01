@@ -1,0 +1,121 @@
+/* --------------------------------------------------------------------------
+   Base
+   -------------------------------------------------------------------------- */
+html,
+body {
+  background: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-size: var(--text-body-md);
+  line-height: var(--text-body-md-lh);
+  letter-spacing: 0;
+}
+
+/* Regular is defined by the theme weight tokens, not an element-wide override. */
+:where(b, strong):not(.dsp-root *) {
+  font-weight: var(--font-weight-regular);
+}
+
+/* --------------------------------------------------------------------------
+   Typography utilities
+   -------------------------------------------------------------------------- */
+.display-lg {
+  font-size: var(--text-display-lg);
+  font-weight: 400;
+  line-height: var(--text-display-lg-lh);
+  letter-spacing: var(--text-display-lg-ls);
+}
+@media (max-width: 768px) {
+  .display-lg {
+    font-size: var(--text-display-lg-mobile);
+    line-height: var(--text-display-lg-mobile-lh);
+    letter-spacing: -0.01em;
+  }
+}
+.headline-xl {
+  font-size: var(--text-headline-xl);
+  font-weight: 400;
+  line-height: var(--text-headline-xl-lh);
+  letter-spacing: var(--text-headline-xl-ls);
+}
+.headline-lg {
+  font-size: var(--text-headline-lg);
+  font-weight: 400;
+  line-height: var(--text-headline-lg-lh);
+}
+.headline-md {
+  font-size: var(--text-headline-md);
+  font-weight: 400;
+  line-height: var(--text-headline-md-lh);
+}
+.body-lg {
+  font-size: var(--text-stat);
+  font-weight: 400;
+  line-height: var(--text-stat-lh);
+}
+.body-md {
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: var(--text-body-lh);
+}
+.label-md {
+  font-size: var(--text-body);
+  font-weight: 400;
+  line-height: var(--text-body-lh);
+  letter-spacing: var(--text-label-md-ls);
+}
+.label-sm {
+  font-size: var(--text-aux);
+  font-weight: 400;
+  line-height: var(--text-aux-lh);
+}
+
+/* 控制台角色字号。不用 text-page 这类 class：会被 cn()/tw-merge 当成颜色丢掉。 */
+.type-page { font-size: var(--text-page); line-height: var(--text-page-lh); }
+.type-stat { font-size: var(--text-stat); line-height: var(--text-stat-lh); }
+.type-title { font-size: var(--text-title); line-height: var(--text-title-lh); }
+.type-body { font-size: var(--text-body); line-height: var(--text-body-lh); }
+.type-aux { font-size: var(--text-aux); line-height: var(--text-aux-lh); }
+.type-caption { font-size: var(--text-caption); line-height: var(--text-caption-lh); }
+.type-micro { font-size: var(--text-micro); line-height: var(--text-micro-lh); }
+
+.digit {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   Scrollbar
+   -------------------------------------------------------------------------- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(11, 28, 48, 0.16);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(11, 28, 48, 0.28);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+

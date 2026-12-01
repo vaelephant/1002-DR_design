@@ -1,0 +1,606 @@
+
+/* ==========================================================================
+   DataFactory 控制台主题（front/ 唯一品牌色来源）
+   Corporate minimalism · 8px spacing · no gradients, no glow.
+   只服务管理系统。官网在 website/。两江 DSP 已冻结，样式不再从这里引入。
+   ========================================================================== */
+
+.ui-foundation {
+  /* ==========================================================================
+     ★ 主色一键切换区（WebUI 唯一品牌色来源）★
+     品牌值在此定义；语义变量引用品牌值，不复制色号
+     当前：Brand Purple #5445DE + slate 语义色
+     --chart-1~6 = 图表色阶（Recharts 唯一色源）
+     ========================================================================== */
+
+  /* —— Brand Purple（Bright Iris + slate）—— */
+  /* 注意：不要在这里再开一层 :root，嵌套会变成 :root :root，品牌色全部丢失，主按钮变透明 */
+  --brand: #5445DE;
+  --brand-rgb: 84, 69, 222;
+
+  --brand-dark: #4234B8;
+  --brand-light: #877DE8;
+  --brand-soft: #F0EEFF;
+  --brand-hover: #4234B8;
+
+  --brand-container: #877DE8;
+  --brand-container-rgb: 135, 125, 232;
+
+  --brand-inverse: #A199ED;
+  --brand-inverse-rgb: 161, 153, 237;
+
+  --brand-tint: #4234B8;
+  --brand-fixed: #F0EEFF;
+  --brand-fixed-dim: #D8D2F8;
+  --brand-on-fixed: #3A2E9E;
+  --brand-on-fixed-variant: #4234B8;
+
+  /* Charts */
+  /* 分类色只走品牌紫深浅。每根柱/扇区纯色，系列用明度色阶区隔，不用红。 */
+  --chart-1: var(--brand);
+  --chart-2: color-mix(in oklch, var(--brand) 72%, white);
+  --chart-3: color-mix(in oklch, var(--brand) 52%, white);
+  --chart-4: color-mix(in oklch, var(--brand) 78%, var(--brand-dark));
+  --chart-5: color-mix(in oklch, var(--brand) 38%, var(--outline));
+  --chart-6: color-mix(in oklch, var(--brand) 22%, var(--muted-foreground));
+  --chart-success: var(--status-success);
+  --chart-warning: var(--status-warning);
+  --chart-error: var(--status-error);
+  --chart-grid: #E6E8EC;
+  --chart-axis: #64748b;
+
+  /* --------------------------------------------------------------------------
+     Surfaces — slate 灰阶底（随 Brand Purple）
+     -------------------------------------------------------------------------- */
+  --surface: #F7F8FA;
+  --surface-dim: #E6E8EC;
+  --surface-bright: #FFFFFF;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #F1F5F9;
+  --surface-container: #EEF2F7;
+  --surface-container-high: #E6E8EC;
+  --surface-container-highest: #CBD5E1;
+  --surface-variant: #E6E8EC;
+  --inverse-surface: #0f172a;
+
+  /* --------------------------------------------------------------------------
+     On-surface (text)
+     -------------------------------------------------------------------------- */
+  --on-surface: #20242C;
+  --on-surface-variant: #475569;
+  --on-background: #20242C;
+  --inverse-on-surface: #f1f5f9;
+
+  /* --------------------------------------------------------------------------
+     Outline / borders
+     -------------------------------------------------------------------------- */
+  --outline: #64748b;
+  --outline-variant: #cbd5e1;
+
+  /* --------------------------------------------------------------------------
+     Primary — 引用上方 --brand-*
+     -------------------------------------------------------------------------- */
+  --primary: var(--brand);
+  --on-primary: #ffffff;
+  --primary-container: var(--brand-container);
+  --on-primary-container: #fffbff;
+  --inverse-primary: var(--brand-inverse);
+  --surface-tint: var(--brand-tint);
+  --primary-fixed: var(--brand-fixed);
+  --primary-fixed-dim: var(--brand-fixed-dim);
+  --on-primary-fixed: var(--brand-on-fixed);
+  --on-primary-fixed-variant: var(--brand-on-fixed-variant);
+
+  /* --------------------------------------------------------------------------
+     Secondary (slate) — shadcn secondary / soft fills
+     -------------------------------------------------------------------------- */
+  --secondary: #F1F5F9;
+  --on-secondary: #20242C;
+  --secondary-container: #E6E8EC;
+  --on-secondary-container: #334155;
+  --secondary-fixed: #E6E8EC;
+  --secondary-fixed-dim: #CBD5E1;
+  --on-secondary-fixed: #20242C;
+  --on-secondary-fixed-variant: #334155;
+
+  /* --------------------------------------------------------------------------
+     Tertiary
+     -------------------------------------------------------------------------- */
+  --tertiary: #595c5e;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #727577;
+  --on-tertiary-container: #fbfdff;
+  --tertiary-fixed: #e0e3e5;
+  --tertiary-fixed-dim: #c4c7c9;
+  --on-tertiary-fixed: #191c1e;
+  --on-tertiary-fixed-variant: #444749;
+
+  /* --------------------------------------------------------------------------
+     Semantic — 旧名称统一桥接到 status token，颜色只维护一份
+     改 --status-success / --status-warning / --status-error（浅/深各自一处），
+     success/danger/warning/error 以及 destructive 系列会自动跟随。
+     -------------------------------------------------------------------------- */
+  --success: var(--status-success);
+  --on-success: var(--on-primary);
+  --success-container: var(--brand-soft);
+  --on-success-container: var(--brand-on-fixed);
+
+  --danger: var(--status-error);
+  --warning: var(--status-warning);
+  --on-warning: #ffffff;
+  --warning-foreground: color-mix(in oklch, var(--status-warning) 80%, transparent);
+  --warning-container: color-mix(in oklch, var(--status-warning) 14%, white);
+  --on-warning-container: color-mix(in oklch, var(--status-warning) 72%, black);
+
+  --error: var(--danger);
+  --on-error: #ffffff;
+  --error-container: color-mix(in oklch, var(--status-error) 14%, white);
+  --on-error-container: color-mix(in oklch, var(--status-error) 72%, black);
+
+  /* --------------------------------------------------------------------------
+     Status — 业务状态语义色（与品牌色解耦）
+     正常/成功 → --status-success；注意/延迟 → --status-warning；异常/失败 → --status-error
+     旧的 --success / --warning / --error 仅作兼容保留，新代码只用 status-*
+     -------------------------------------------------------------------------- */
+  --status-success: var(--brand);
+  --status-warning: #DE9D16;
+  --status-error: #EA3C3F;
+  --status-info: var(--brand);
+  --status-neutral: var(--muted-foreground);
+
+  /* --------------------------------------------------------------------------
+     Elevation — ambient shadows tinted with secondary (#0F172A)
+     -------------------------------------------------------------------------- */
+  --shadow-color: 15, 23, 42;
+  --shadow-1: 0 4px 12px rgba(var(--shadow-color), 0.05);
+  --shadow-2: 0 8px 24px rgba(var(--shadow-color), 0.08);
+  --shadow-hover: 0 6px 16px rgba(var(--shadow-color), 0.07);
+
+  /* --------------------------------------------------------------------------
+     Spacing — 8px base rhythm
+     -------------------------------------------------------------------------- */
+  --space-base: 8px;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 40px;
+  --space-3xl: 80px;
+  --container-max: 1280px;
+  --gutter: 24px;
+  --margin-mobile: 16px;
+  --margin-desktop: 40px;
+  --stack-sm: 8px;
+  --stack-md: 16px;
+  --stack-lg: 32px;
+  --section-padding: 80px;
+
+  /* --------------------------------------------------------------------------
+     Radius
+     -------------------------------------------------------------------------- */
+  --radius-sm: 0.25rem;   /* 4px  — chips, badges */
+  --radius: 0.625rem;     /* 10px — inputs, buttons */
+  --radius-md: 0.75rem;   /* 12px — cards, modals */
+  --radius-lg: 1rem;      /* 16px — feature blocks */
+  --radius-xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* --------------------------------------------------------------------------
+     Typography scale (MiSans)
+     本软件使用了小米 MiSans 字体。https://hyperos.mi.com/font/
+     控制台按角色用字，不要按 Tailwind 默认 text-2xl 做页标题。
+     html 保持 16px，1rem 不变，避免 h-8 等间距被整体缩小。
+
+     角色          尺寸/行高    class          用途
+     page          18/24      type-page      页面标题（页头、门户问候）
+     stat          16/20      type-stat      指标数字
+     title         14/20      type-title     卡片/区块/平台卡标题
+     body          13/20      type-body      正文、描述、列表主列
+     aux           12/16      type-aux       辅助说明、kicker、页头描述
+     caption       11/16      type-caption   表头、芯片标题、次列、侧栏列表
+     micro         10/14      type-micro     顶栏、芯片副文、时间戳、徽标
+     大屏专用       32–64      headline-*    仅 (daping)/官网；控制台不用
+     -------------------------------------------------------------------------- */
+  --font-sans: "MiSans VF", "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei",
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+
+  --text-display-lg: 64px;
+  --text-display-lg-lh: 72px;
+  --text-display-lg-ls: -0.02em;
+  --text-display-lg-mobile: 40px;
+  --text-display-lg-mobile-lh: 48px;
+  --text-headline-xl: 48px;
+  --text-headline-xl-lh: 56px;
+  --text-headline-xl-ls: -0.01em;
+  --text-headline-lg: 32px;
+  --text-headline-lg-lh: 40px;
+  --text-page: 18px;
+  --text-page-lh: 24px;
+  --text-stat: 16px;
+  --text-stat-lh: 20px;
+  --text-title: 14px;
+  --text-title-lh: 20px;
+  --text-body: 13px;
+  --text-body-lh: 20px;
+  --text-aux: 12px;
+  --text-aux-lh: 16px;
+  --text-caption: 11px;
+  --text-caption-lh: 16px;
+  --text-micro: 10px;
+  --text-micro-lh: 14px;
+  /* 旧名兼容：headline-md = 页面标题，body-md/label-md = 正文，label-sm = 辅助 */
+  --text-headline-md: var(--text-page);
+  --text-headline-md-lh: var(--text-page-lh);
+  --text-body-lg: var(--text-stat);
+  --text-body-lg-lh: var(--text-stat-lh);
+  --text-body-md: var(--text-body);
+  --text-body-md-lh: var(--text-body-lh);
+  --text-label-md: var(--text-body);
+  --text-label-md-lh: var(--text-body-lh);
+  --text-label-md-ls: 0;
+  --text-label-sm: var(--text-aux);
+  --text-label-sm-lh: var(--text-aux-lh);
+
+  --font-weight-regular: 400;
+  --control-height: 32px;
+  --control-height-sm: 28px;
+  --control-px: 10px;
+  --control-font: var(--text-body);
+
+  /* --------------------------------------------------------------------------
+     Component-specific
+     -------------------------------------------------------------------------- */
+  --input-bg: #f1f5f9;
+  --input-bg-focus: #ffffff;
+  --nav-blur: 12px;
+  --nav-bg: rgba(255, 255, 255, 0.8);
+  --progress-track: #eef2f6;
+  --primary-hover: var(--brand-hover);
+  --primary-disabled: var(--outline-variant);
+
+  /* Factory EventLog — purple scale; failure uses semantic error */
+  --event-detected: var(--primary);
+  --event-started: var(--primary-container);
+  --event-finished: var(--surface-tint);
+  --event-dataset: var(--on-primary-fixed-variant);
+  --event-scored: var(--primary-hover);
+  --event-failed: var(--error);
+  --event-detected-bg: color-mix(in srgb, var(--event-detected) 9%, transparent);
+  --event-started-bg: color-mix(in srgb, var(--event-started) 9%, transparent);
+  --event-finished-bg: color-mix(in srgb, var(--event-finished) 9%, transparent);
+  --event-dataset-bg: color-mix(in srgb, var(--event-dataset) 9%, transparent);
+  --event-scored-bg: color-mix(in srgb, var(--event-scored) 9%, transparent);
+  --event-failed-bg: var(--error-container);
+  --event-detected-ring: color-mix(in srgb, var(--event-detected) 27%, transparent);
+  --event-started-ring: color-mix(in srgb, var(--event-started) 27%, transparent);
+  --event-finished-ring: color-mix(in srgb, var(--event-finished) 27%, transparent);
+  --event-dataset-ring: color-mix(in srgb, var(--event-dataset) 27%, transparent);
+  --event-scored-ring: color-mix(in srgb, var(--event-scored) 27%, transparent);
+  --event-failed-ring: color-mix(in srgb, var(--event-failed) 27%, transparent);
+  --event-log-row-border: color-mix(in srgb, var(--primary) 8%, transparent);
+
+  /* --------------------------------------------------------------------------
+     Legacy aliases — keep components working during migration
+     -------------------------------------------------------------------------- */
+  --bg-0: var(--surface);
+  --bg-1: var(--surface-container-lowest);
+  --bg-2: var(--surface-container-low);
+  --bg-3: var(--surface-container);
+  --bg-4: var(--surface-container-high);
+  --bg-panel: var(--surface-container-lowest);
+  --bg-panel-2: var(--surface-container-low);
+
+  --border: #E6E8EC;
+  --border-mid: var(--outline-variant);
+  --border-soft: rgba(32, 36, 44, 0.06);
+  --border-cyan: rgba(var(--brand-rgb), 0.25);
+
+  --text-primary: var(--on-surface);
+  --text-secondary: var(--on-surface-variant);
+  --text-tertiary: var(--outline);
+  --text-quaternary: #94a3b8;
+
+  --accent-cyan: var(--primary);
+  --accent-blue: var(--primary-container);
+  --accent-strong: var(--on-primary-fixed-variant);
+  --accent-soft: rgba(var(--brand-rgb), 0.08);
+  --accent-glow: rgba(var(--brand-rgb), 0.14);
+
+  --accent-green: var(--success);
+  --accent-yellow: var(--warning);
+  --accent-red: var(--error);
+  --accent-purple: var(--brand);
+  --accent-pink: var(--outline);
+
+  /* shadcn 语义色 · Brand Purple + slate */
+  --background: #F7F8FA;
+  --foreground: #20242C;
+  --card: #ffffff;
+  --card-foreground: #20242C;
+  --popover: #ffffff;
+  --popover-foreground: #20242C;
+  --primary-foreground: #ffffff;
+  --secondary-foreground: #20242C;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
+  --accent: var(--brand-soft);
+  --accent-foreground: var(--brand-on-fixed);
+  --destructive: var(--danger);
+  --input: #cbd5e1;
+  --ring: var(--brand);
+  --sidebar: #ffffff;
+  --sidebar-foreground: #20242C;
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: #052012;
+  --sidebar-accent: var(--brand-soft);
+  --sidebar-accent-foreground: var(--brand-on-fixed);
+  --sidebar-border: #E6E8EC;
+  --sidebar-ring: var(--brand);
+}
+
+/* --------------------------------------------------------------------------
+   Tailwind v4 theme bridge
+   -------------------------------------------------------------------------- */
+@theme inline {
+  /* Surfaces */
+  --color-surface: var(--surface);
+  --color-surface-dim: var(--surface-dim);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-surface-variant: var(--surface-variant);
+  --color-background: var(--background);
+  --color-inverse-surface: var(--inverse-surface);
+
+  /* Text */
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-on-background: var(--on-background);
+  --color-inverse-on-surface: var(--inverse-on-surface);
+
+  /* Brand */
+  --color-brand: var(--brand);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-light: var(--brand-light);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-secondary: var(--secondary);
+  --color-on-secondary: var(--on-secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
+  --color-tertiary: var(--tertiary);
+  --color-tertiary-container: var(--tertiary-container);
+
+  /* Semantic */
+  --color-error: var(--error);
+  --color-on-error: var(--on-error);
+  --color-error-container: var(--error-container);
+  --color-on-error-container: var(--on-error-container);
+  --color-success: var(--success);
+  --color-on-success: var(--on-success);
+  --color-success-container: var(--success-container);
+  --color-on-success-container: var(--on-success-container);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-on-warning: var(--on-warning);
+  --color-warning-container: var(--warning-container);
+  --color-on-warning-container: var(--on-warning-container);
+
+  /* Status */
+  --color-status-success: var(--status-success);
+  --color-status-warning: var(--status-warning);
+  --color-status-error: var(--status-error);
+  --color-status-info: var(--status-info);
+  --color-status-neutral: var(--status-neutral);
+
+  /* Outline */
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-border: var(--border);
+
+  /* Legacy short names (existing usage) */
+  --color-bg-0: var(--bg-0);
+  --color-bg-1: var(--bg-1);
+  --color-panel: var(--bg-panel);
+  --color-cyan: var(--accent-cyan);
+  --color-txt: var(--text-primary);
+  --color-txt2: var(--text-secondary);
+  --color-txt3: var(--text-tertiary);
+
+  /* Radius */
+  --radius-sm: var(--radius-sm);
+  --radius-DEFAULT: var(--radius);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-full: var(--radius-full);
+
+  /* Fonts · MiSans 全站 Regular，不用粗体 */
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-heading: var(--font-sans);
+  --text-page: var(--text-page);
+  --text-page--line-height: var(--text-page-lh);
+  --text-stat: var(--text-stat);
+  --text-stat--line-height: var(--text-stat-lh);
+  --text-title: var(--text-title);
+  --text-title--line-height: var(--text-title-lh);
+  --text-body: var(--text-body);
+  --text-body--line-height: var(--text-body-lh);
+  --text-aux: var(--text-aux);
+  --text-aux--line-height: var(--text-aux-lh);
+  --text-caption: var(--text-caption);
+  --text-caption--line-height: var(--text-caption-lh);
+  --text-micro: var(--text-micro);
+  --text-micro--line-height: var(--text-micro-lh);
+  --font-weight-medium: 400;
+  --font-weight-semibold: 400;
+  --font-weight-bold: 400;
+  --font-weight-extrabold: 400;
+  --font-weight-black: 400;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+html.dark .ui-foundation {
+  /* slate 深底 · dark 主题色 = 绿色 rgb(82,205,134) / #52CD86（不是紫色） */
+  --brand: #52CD86;
+  --brand-rgb: 82, 205, 134;
+  --brand-dark: #A7F0C6;
+  --brand-light: #7BE3A8;
+  --brand-soft: #123024;
+  --brand-hover: #6FDB9B;
+  --brand-container: #7BE3A8;
+  --brand-container-rgb: 123, 227, 168;
+  --brand-inverse: #C9F5DC;
+  --brand-inverse-rgb: 201, 245, 220;
+  --brand-tint: #52CD86;
+  --brand-fixed: #123024;
+  --brand-fixed-dim: #1F5C3A;
+  --brand-on-fixed: #B7F2CF;
+  --brand-on-fixed-variant: #7BE3A8;
+  --primary: var(--brand);
+  --primary-hover: var(--brand-hover);
+  --primary-container: var(--brand-container);
+  --surface-tint: var(--brand);
+
+  --background: #020617;
+  --foreground: #f1f5f9;
+  --card: #0F172B;
+  --card-foreground: #f1f5f9;
+  --popover: #0F172B;
+  --popover-foreground: #f1f5f9;
+  --primary-foreground: #052012;
+  --on-primary: #052012;
+  --secondary: #1e293b;
+  --secondary-foreground: #f1f5f9;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --accent: var(--brand-soft);
+  --accent-foreground: var(--brand-on-fixed);
+  --border: #1e293b;
+  --input: #334155;
+  --ring: var(--brand);
+  --chart-grid: #334155;
+  --chart-axis: #94a3b8;
+  --status-success: var(--brand);
+  --status-warning: #F3B94C;
+  --status-error: #FF6F69;
+  --status-info: var(--brand);
+  --status-neutral: var(--muted-foreground);
+  --warning-container: color-mix(in oklch, var(--status-warning) 22%, var(--surface));
+  --on-warning-container: color-mix(in oklch, var(--status-warning) 18%, white);
+  --error-container: color-mix(in oklch, var(--status-error) 22%, var(--surface));
+  --on-error-container: color-mix(in oklch, var(--status-error) 18%, white);
+  --sidebar: #0F172B;
+  --sidebar-foreground: #f1f5f9;
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: #052012;
+  --sidebar-accent: var(--brand-soft);
+  --sidebar-accent-foreground: var(--brand-on-fixed);
+  --sidebar-border: #1e293b;
+  --sidebar-ring: var(--brand);
+
+  --surface: #020617;
+  --surface-container-lowest: #0F172B;
+  --surface-container-low: #1e293b;
+  --surface-container: #1e293b;
+  --surface-container-high: #334155;
+  --on-surface: #f1f5f9;
+  --on-surface-variant: #94a3b8;
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-tertiary: #64748b;
+}
+
+@layer base {
+  .ui-foundation * {
+    @apply border-border outline-ring/50;
+  }
+  .ui-foundation {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+/* cq-2 知识关系图：点状节点呼吸 */
+@keyframes kg-node-breathe {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.22);
+    opacity: 0.72;
+  }
+}
+
+@keyframes kg-node-breathe-strong {
+  0%,
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+    box-shadow: 0 0 0 0 color-mix(in oklch, var(--status-warning, #f59e0b) 0%, transparent);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.32);
+    opacity: 0.85;
+    box-shadow: 0 0 0 6px color-mix(in oklch, var(--status-warning, #f59e0b) 28%, transparent);
+  }
+}
+
+.kg-node-dot {
+  animation: kg-node-breathe 2.8s ease-in-out infinite;
+}
+
+.kg-node-dot-pending {
+  animation: kg-node-breathe-strong 1.9s ease-in-out infinite;
+}
+
+.kg-node-dot-focus {
+  animation: kg-node-breathe 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kg-node-dot,
+  .kg-node-dot-pending,
+  .kg-node-dot-focus {
+    animation: none;
+  }
+}
+
