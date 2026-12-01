@@ -14,6 +14,13 @@ const components = [
     blurb: "本体模式图（T-Box）：类 / 继承 / 关系。",
     path: "components/ontology-schema-graph",
   },
+  {
+    name: "OntologyDraftView",
+    href: "/ontology-draft-view",
+    blurb:
+      "本体草案视图：实体看板 / 本体图谱 / 字段映射 / 规则同级切换（复用 KnowledgeGraph）。",
+    path: "components/ontology-draft-view",
+  },
 ];
 
 export default function Home() {
