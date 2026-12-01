@@ -2,6 +2,13 @@ import Link from "next/link";
 
 const components = [
   {
+    name: "QualityReport",
+    href: "/quality-report",
+    blurb:
+      "数据清洗质量分析：八维评分 + 字段规则 + 清洗效果 + 执行证据（底座公用 QualityReport）。",
+    path: "components/quality-report",
+  },
+  {
     name: "UI Foundation",
     href: "/design-system",
     blurb:
