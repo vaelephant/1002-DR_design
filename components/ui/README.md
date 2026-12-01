@@ -16,7 +16,7 @@ import { StatusBadge } from "@/components/ui/status";
 
 调用方需提供：
 
-- CSS 令牌：`styles/ui-foundation.css` + `styles/base.css`（或等价主题）
+- CSS 令牌：`styles/ui-foundation.css` + `styles/base.css`（令牌必须挂在 `:root` / `.dark`，不要包一层作用域——Dialog/Sheet 会 portal 到 body）
 - `cn`（`lib/utils.ts` → `cn` 包）
 - `@base-ui/react`、`class-variance-authority`、`lucide-react`、`recharts`（图表）
 

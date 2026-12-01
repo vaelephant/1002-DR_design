@@ -5,7 +5,7 @@
    只服务管理系统。官网在 website/。两江 DSP 已冻结，样式不再从这里引入。
    ========================================================================== */
 
-.ui-foundation {
+:root {
   /* ==========================================================================
      ★ 主色一键切换区（WebUI 唯一品牌色来源）★
      品牌值在此定义；语义变量引用品牌值，不复制色号
@@ -477,7 +477,7 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-html.dark .ui-foundation {
+.dark {
   /* slate 深底 · dark 主题色 = 绿色 rgb(82,205,134) / #52CD86（不是紫色） */
   --brand: #52CD86;
   --brand-rgb: 82, 205, 134;
@@ -549,10 +549,10 @@ html.dark .ui-foundation {
 }
 
 @layer base {
-  .ui-foundation * {
+  * {
     @apply border-border outline-ring/50;
   }
-  .ui-foundation {
+  body {
     @apply bg-background text-foreground font-sans;
   }
 }
